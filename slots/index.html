@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galactic Slots</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="starfield" id="starfield">
+    <div class="spaceship spaceship-1">🛸</div>
+    <div class="spaceship spaceship-2">🚀</div>
+  </div>
+
+  <!-- Background music: plays the local alien.mp4 file on loop.
+       Hidden — no visible video, just used as an audio source. -->
+  <audio id="bgMusic" src="alien.mp4" loop preload="auto"></audio>
+
+  <div class="stage">
+
+  <main class="arcade-cabinet">
+
+    <header class="cabinet-header">
+      <button class="toggle-btn header-music-btn" id="musicBtn">🔇 MUSIC</button>
+      <h1 class="title">GALACTIC <span>SLOTS</span></h1>
+      <p class="subtitle">align three of a kind to beam home the loot</p>
+    </header>
+
+    <div class="game-layout">
+
+      <!-- ============ PAYTABLE ============ -->
+      <section class="paytable" aria-label="Payout table">
+        <div class="pay-row">
+          <span class="pay-symbols">
+            <img src="image/jackpots.webp" alt="Jackpot">
+            <img src="image/jackpots.webp" alt="Jackpot">
+            <img src="image/jackpots.webp" alt="Jackpot">
+          </span>
+          <span class="pay-label">JACKPOT</span>
+          <span class="pay-amount">x100</span>
+        </div>
+        <div class="pay-row">
+          <span class="pay-symbols">
+            <img src="image/scatterss.png" alt="Scatter">
+            <img src="image/scatterss.png" alt="Scatter">
+            <img src="image/scatterss.png" alt="Scatter">
+          </span>
+          <span class="pay-label">10 FREE SPINS</span>
+        </div>
+        <div class="pay-row">
+          <span class="pay-symbols">
+            <img src="image/star.jpg" alt="Star">
+            <img src="image/star.jpg" alt="Star">
+            <img src="image/star.jpg" alt="Star">
+          </span>
+          <span class="pay-amount">x3</span>
+        </div>
+        <div class="pay-row">
+          <span class="pay-symbols">
+            <img src="image/rocket.jpg" alt="Rocket">
+            <img src="image/rocket.jpg" alt="Rocket">
+            <img src="image/rocket.jpg" alt="Rocket">
+          </span>
+          <span class="pay-amount">x5</span>
+        </div>
+        <div class="pay-row">
+          <span class="pay-symbols">
+            <img src="image/planet.png" alt="Planet">
+            <img src="image/planet.png" alt="Planet">
+            <img src="image/planet.png" alt="Planet">
+          </span>
+          <span class="pay-amount">x8</span>
+        </div>
+        <div class="pay-row">
+          <span class="pay-symbols">
+            <img src="image/comet.png" alt="Comet">
+            <img src="image/comet.png" alt="Comet">
+            <img src="image/comet.png" alt="Comet">
+          </span>
+          <span class="pay-amount">x12</span>
+        </div>
+        <div class="pay-row muted">
+          <span class="pay-symbols">any pair</span>
+          <span class="pay-amount">x1</span>
+        </div>
+      </section>
+
+      <!-- ============ REELS ============ -->
+      <section class="machine">
+        <div class="reel-window">
+          <div class="reel" id="reel-0"><div class="reel-strip"></div></div>
+          <div class="reel" id="reel-1"><div class="reel-strip"></div></div>
+          <div class="reel" id="reel-2"><div class="reel-strip"></div></div>
+          <div class="payline"></div>
+
+          <!-- ===== JACKPOT celebration overlay ===== -->
+          <div class="bonus-overlay" id="jackpotOverlay" hidden>
+            <div class="coin-field" id="coinField"></div>
+            <div class="bonus-card jackpot-card">
+              <h2 class="bonus-title">🎉 JACKPOT! 🎉</h2>
+              <p class="bonus-text" id="jackpotAmountText">You won 0 credits!</p>
+            </div>
+          </div>
+
+          <!-- ===== SCATTER free-spins prompt overlay ===== -->
+          <div class="bonus-overlay" id="scatterOverlay" hidden>
+            <div class="bonus-card scatter-card">
+              <h2 class="bonus-title">✨ SCATTER! ✨</h2>
+              <p class="bonus-text">The player got <strong>10 FREE SPINS!</strong></p>
+              <button class="play-btn" id="playFreeSpinsBtn">PLAY</button>
+            </div>
+          </div>
+
+          <!-- ===== TOTAL WIN overlay — shown once a free-spin run finishes ===== -->
+          <div class="bonus-overlay" id="totalWinOverlay" hidden>
+            <div class="bonus-card total-win-card">
+              <h2 class="bonus-title">💰 TOTAL WIN 💰</h2>
+              <p class="bonus-text" id="totalWinAmountText">You won 0 credits!</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="message" id="message">Ready when you are, captain.</div>
+      </section>
+
+    </div>
+
+    <!-- ============ CONTROLS ============ -->
+    <section class="controls">
+      <div class="stat-box">
+        <span class="stat-label">Credits</span>
+        <span class="stat-value" id="creditsDisplay">100</span>
+      </div>
+
+      <div class="bet-box">
+        <span class="stat-label">Bet</span>
+        <div class="bet-adjust">
+          <button class="bet-btn" id="betDown" aria-label="Decrease bet">−</button>
+          <span class="stat-value" id="betDisplay">5</span>
+          <button class="bet-btn" id="betUp" aria-label="Increase bet">+</button>
+        </div>
+      </div>
+
+      <div class="stat-box">
+        <span class="stat-label">Free Spins</span>
+        <span class="stat-value" id="freeSpinsDisplay">0</span>
+      </div>
+
+      <div class="stat-box">
+        <span class="stat-label">Last Win</span>
+        <span class="stat-value" id="winDisplay">0</span>
+      </div>
+    </section>
+
+    <!-- ============ SPIN + TOGGLES ============ -->
+    <section class="spin-row">
+      <button class="toggle-btn" id="autoBtn">AUTO</button>
+      <button class="spin-btn" id="spinBtn">
+        <span class="spin-label">SPIN</span>
+      </button>
+      <button class="toggle-btn" id="turboBtn">TURBO</button>
+      <button class="toggle-btn" id="statsBtn">STATS</button>
+    </section>
+
+    <p class="reset-line">
+      Out of credits? <button class="reset-link" id="resetBtn">refuel ship</button>
+    </p>
+
+  </main>
+
+  <!-- ===== STATS overlay ===== -->
+  <div class="bonus-overlay" id="statsOverlay" hidden>
+    <div class="bonus-card stats-card">
+      <h2 class="bonus-title">📊 SESSION STATS</h2>
+      <div class="stats-grid">
+        <div class="stats-row"><span>Total Spins</span><span id="statTotalSpins">0</span></div>
+        <div class="stats-row"><span>Total Wagered</span><span id="statTotalWagered">0</span></div>
+        <div class="stats-row"><span>Total Won</span><span id="statTotalWon">0</span></div>
+        <div class="stats-row"><span>Net Profit/Loss</span><span id="statNet">0</span></div>
+        <div class="stats-row"><span>Biggest Win</span><span id="statBiggestWin">0</span></div>
+        <div class="stats-row"><span>Win Rate</span><span id="statWinRate">0%</span></div>
+        <div class="stats-row"><span>🎉 Jackpots Hit</span><span id="statJackpots">0</span></div>
+        <div class="stats-row"><span>✨ Scatters Hit</span><span id="statScatters">0</span></div>
+        <div class="stats-row"><span>👽 Alien Strikes</span><span id="statAliens">0</span></div>
+      </div>
+      <button class="play-btn" id="closeStatsBtn">CLOSE</button>
+    </div>
+  </div>
+
+  <!-- ===== ALIEN bonus character — vector illustration, now a sibling of
+       the cabinet so it can sit fully outside its border. To swap in real
+       artwork later, delete the <svg>...</svg> block below and put
+       <img src="image/your-alien.png" alt="Alien"> in its place — the
+       throw animation targets this outer div, so it doesn't care what's
+       inside it. ===== -->
+  <div class="alien-character" id="alienCharacter">
+    <svg viewBox="0 0 120 210" class="alien-figure" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="alienSkin" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#a8ffcf"/>
+          <stop offset="55%" stop-color="#5fe89a"/>
+          <stop offset="100%" stop-color="#2fae72"/>
+        </linearGradient>
+        <radialGradient id="eyeShine" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#dffcff"/>
+          <stop offset="100%" stop-color="#0a2a2f"/>
+        </radialGradient>
+      </defs>
+      <path d="M78 96 Q104 80 98 52 Q96 44 88 46 Q92 66 74 84 Z" fill="url(#alienSkin)"/>
+      <path d="M44 96 Q22 108 26 132 Q28 140 36 138 Q34 116 50 100 Z" fill="url(#alienSkin)"/>
+      <path d="M50 168 Q46 190 40 206 Q38 210 46 210 Q54 210 54 204 Q56 186 60 168 Z" fill="url(#alienSkin)"/>
+      <path d="M70 168 Q74 190 80 206 Q82 210 74 210 Q66 210 66 204 Q64 186 60 168 Z" fill="url(#alienSkin)"/>
+      <path d="M60 96 C40 96 34 118 38 142 C40 158 48 170 60 170 C72 170 80 158 82 142 C86 118 80 96 60 96 Z" fill="url(#alienSkin)"/>
+      <rect x="52" y="80" width="16" height="20" rx="6" fill="url(#alienSkin)"/>
+      <path d="M60 6 C86 6 96 34 92 56 C89 74 78 86 60 86 C42 86 31 74 28 56 C24 34 34 6 60 6 Z" fill="url(#alienSkin)"/>
+      <ellipse cx="44" cy="46" rx="11" ry="16" fill="url(#eyeShine)" transform="rotate(-8 44 46)"/>
+      <ellipse cx="76" cy="46" rx="11" ry="16" fill="url(#eyeShine)" transform="rotate(8 76 46)"/>
+      <ellipse cx="41" cy="40" rx="2.5" ry="3.5" fill="#eafcff" opacity="0.9"/>
+      <ellipse cx="73" cy="40" rx="2.5" ry="3.5" fill="#eafcff" opacity="0.9"/>
+      <path class="alien-mouth-closed" d="M50 68 Q60 72 70 68" fill="none" stroke="#0a2a2f" stroke-width="3" stroke-linecap="round"/>
+      <ellipse class="alien-mouth-open" cx="60" cy="68" rx="10" ry="13" fill="#0a2a2f"/>
+      <g fill="url(#alienSkin)">
+        <path d="M98 52 l7 -3 l1 4 l-7 3 Z"/>
+        <path d="M98 52 l6 2 l-1 4 l-6 -2 Z"/>
+        <path d="M26 132 l-7 2 l1 4 l7 -2 Z"/>
+        <path d="M26 132 l-6 -3 l2 -4 l6 3 Z"/>
+      </g>
+    </svg>
+  </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
